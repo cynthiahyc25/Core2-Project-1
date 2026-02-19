@@ -1,0 +1,197 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: "Cormorant Garamond", serif;
+  background: #ffffff;
+  color: #1a1a1a;
+  transition: background-color 0.8s ease;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  font-family: inherit;
+}
+
+body.home { text-align: center; background-color: #fdfdfd; }
+body.ruins { display: flex; justify-content: center; background-color: #fdf6f2; }
+body.sand  { display: flex; justify-content: center; background-color: #fcf9f0; }
+body.garden { display: flex; justify-content: center; background-color: #f4f7f2; }
+
+.section {
+  max-width: 950px;
+  width: 90%;
+  padding: 8rem 0 10rem;
+  margin: 0 auto;
+  text-align: center;
+  animation: fadeIn 1.2s ease forwards;
+  opacity: 0;
+}
+
+.section p {
+  font-size: 2.2rem;
+  font-style: italic;
+  line-height: 1.45;
+  margin: 0 0 3.5rem;
+}
+
+@keyframes fadeIn { to { opacity: 1; } }
+
+.ghost-text {
+  opacity: 0.15;
+  transition: opacity 0.8s ease;
+}
+
+.section p:hover .ghost-text { opacity: 1; }
+
+.focus-text {
+  display: block; 
+  margin: 2.5rem 0;
+  font-weight: 500;
+  font-style: italic;
+  line-height: 1.2;
+}
+
+.inline-link { border-bottom: 1px solid rgba(0,0,0,0.3); transition: all 0.3s ease; }
+body.ruins .inline-link:hover { color: #a54a2a; border-bottom-color: #a54a2a; }
+body.sand .inline-link:hover { color: #9c7c38; border-bottom-color: #9c7c38; }
+body.garden .inline-link:hover { color: #4a6741; border-bottom-color: #4a6741; }
+
+body.home h1 {
+  margin: 4rem 0 1rem;
+  font-size: clamp(2.5rem, 8vw, 4rem); 
+  font-style: italic;
+  font-weight: 500;
+}
+
+.home-container {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.home-images {
+    display: flex;
+    flex-wrap: wrap; 
+    justify-content: center;
+    align-items: flex-end;
+    gap: 4rem; 
+    width: 100%;
+    max-width: 1200px;
+    margin-top: 5rem;
+}
+
+.character-link {
+    flex: 1 1 250px; 
+    max-width: 300px;
+    text-align: center;
+    position: relative;
+    display: inline-block;
+}
+
+.character-link img {
+    width: 100%; 
+    max-width: 260px;
+    height: auto;
+    transition: transform 0.3s ease, filter 0.3s ease;
+    filter: grayscale(20%);
+}
+
+.character-link:hover img {
+  transform: scale(1.1);
+  filter: grayscale(0%);
+}
+
+.back {
+  margin-top: 1.5rem;
+  opacity: 0.7;
+  font-size: 1.4rem;
+  display: block;
+}
+
+.bubble {
+  position: absolute;
+  top: -80px;
+  left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  background: #1a1a1a;
+  color: #ffffff;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 1rem;
+  width: 200px;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  z-index: 100;
+}
+
+.bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-left: 8px solid transparent; border-right: 8px solid transparent;
+  border-top: 8px solid #1a1a1a;
+}
+
+.character-link:hover .bubble { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+.side-menu {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    display: flex;
+    align-items: center;
+    z-index: 10000;
+}
+
+.active-guide img {
+    width: 50px;
+    height: auto;
+    image-rendering: pixelated;
+    cursor: pointer;
+}
+
+.drawer {
+    display: flex;
+    gap: 12px;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-10px);
+    transition: all 0.4s ease;
+}
+
+.drawer img, .home-icon {
+    width: 35px;
+    height: auto;
+    filter: grayscale(100%) opacity(0.5);
+}
+
+.side-menu:hover .drawer {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(15px);
+}
+
+@media (max-width: 900px) {
+  .section { padding: 4rem 0; }
+  .section p { font-size: 1.5rem; }
+  
+  .home-images { 
+    flex-direction: column; 
+    gap: 6rem; 
+  }
+
+  .character-link img { max-width: 200px; }
+
+  .bubble {
+    width: 160px;
+    font-size: 0.9rem;
+    top: -100px; 
+  }
+}

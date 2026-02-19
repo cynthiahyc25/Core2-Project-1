@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Credits - The Labyrinth</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet">
+    
+    <style>
+  body.credits-page {
+    background-color: #121212; 
+    color: #e0e0e0; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    opacity: 1 !important; /* Forces the body to be visible */
+  }
+
+  body.credits-page .section {
+    max-width: 800px;
+    border-top: 1px solid #444; 
+    border-bottom: 1px solid #444; 
+    padding: 6rem 2rem;
+    background: transparent;
+    opacity: 1 !important; /* Overrides the 'opacity: 0' from styles.css */
+    animation: none !important; /* Stops it from trying to fade */
+  }
+
+  body.credits-page h1 {
+    color: #ffffff;
+    letter-spacing: 0.4rem;
+    text-transform: uppercase;
+    font-size: 1.8rem;
+    margin-bottom: 4rem;
+    font-weight: 300;
+  }
+
+  /* Ensuring no ghosting or fading happens on this page */
+  body.credits-page .focus-text, 
+  body.credits-page .ghost-text {
+    opacity: 1 !important; 
+    color: #b0b0b0 !important;
+    text-align: center;
+    font-style: normal; 
+    font-size: 1.4rem;
+    line-height: 1.8;
+    margin-bottom: 2rem;
+    display: block;
+    transition: none !important; /* Removes the fade-in delay */
+  }
+
+  body.credits-page .focus-text {
+    color: #ffffff !important; 
+    font-weight: 400;
+    margin-top: 3rem;
+  }
+
+  body.credits-page .inline-link {
+    color: #ffffff;
+    border-bottom: 1px solid #666;
+    padding-bottom: 2px;
+  }
+
+  body.credits-page .inline-link:hover {
+    color: #888;
+    border-bottom-color: #444;
+  }
+
+  body.credits-page .back {
+    color: #ffffff;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2rem;
+    opacity: 0.8;
+  }
+
+  body.credits-page .back:hover {
+    opacity: 1;
+    letter-spacing: 0.25rem;
+  }
+
+  .divider {
+    color: #444;
+  }
+</style>
+</head>
+<body class="credits-page">
+  <main class="section">
+    <h1>Project Credits</h1>
+    
+    <p class="focus-text">
+      Interaction Design — Project 1<br>
+      Core 2 | Instructed by Hua Chen
+    </p>
+
+    <p class="ghost-text">
+      This digital experience maps the circular narratives of <strong>Jorge Luis Borges</strong>. 
+      The architecture of the site functions as an endless loop, where the conclusion of one path 
+      serves as the entry point to another. Like the sand in the book, the sequence is infinite.
+    </p>
+
+    <p class="focus-text">
+      Original Texts
+    </p>
+
+    <p class="ghost-text">
+      <a href="https://www.sccs.swarthmore.edu/users/00/pwillen1/lit/cruins.htm" target="_blank" class="inline-link">The Circular Ruins</a> &nbsp;·&nbsp;
+      <a href="https://archive.org/stream/TheGardenOfForkingPathsJorgeLuisBorges1941/The-Garden-of-Forking-Paths-Jorge-Luis-Borges-1941_djvu.txt" target="_blank" class="inline-link">The Garden of Forking Paths</a> &nbsp;·&nbsp;
+      <a href="https://archive.org/stream/bookofsand00jorg/bookofsand00jorg_djvu.txt" target="_blank" class="inline-link">The Book of Sand</a>
+    </p>
+
+    <div style="margin-top: 6rem; display: flex; flex-direction: row; justify-content: center; align-items: center; gap: 3rem;">
+      <a href="ruins1.html" class="back" style="margin-top: 0;">Re-Enter the Labyrinth</a>
+      <span class="divider" style="font-size: 1.2rem;">/</span>
+      <a href="index.html" class="back" style="margin-top: 0; opacity: 0.4;">Index</a>
+    </div>
+  </main>
+</body>
+</html>
